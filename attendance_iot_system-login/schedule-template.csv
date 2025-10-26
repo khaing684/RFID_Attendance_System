@@ -1,0 +1,11 @@
+subject_code,day,startTime,endTime,room
+505,Monday,08:00,09:30,Room 101
+505,Monday,10:00,11:30,Room 101
+505,Tuesday,09:00,10:30,Room 102
+505,Tuesday,13:00,14:30,Room 102
+505,Wednesday,08:30,10:00,Room 103
+505,Wednesday,10:30,12:00,Room 103
+505,Thursday,09:00,10:30,Room 104
+505,Thursday,14:00,15:30,Room 104
+505,Friday,08:00,09:30,Room 105
+505,Friday,13:00,14:30,Room 105 

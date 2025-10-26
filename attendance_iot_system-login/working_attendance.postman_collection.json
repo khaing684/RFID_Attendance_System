@@ -1,0 +1,202 @@
+{
+    "info": {
+        "name": "School Attendance System (Working)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Authentication",
+            "item": [
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"your-email@example.com\",\n    \"password\": \"your-password\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/login",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["users", "login"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. Subjects",
+            "item": [
+                {
+                    "name": "Get All Subjects",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/subjects",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["subjects"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Subject Attendance (All Students)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/subjects/{{subjectId}}/attendance",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["subjects", "{{subjectId}}", "attendance"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Student Subject Attendance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/subjects/{{subjectId}}/attendance/{{studentId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["subjects", "{{subjectId}}", "attendance", "{{studentId}}"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "3. Attendance",
+            "item": [
+                {
+                    "name": "Create Attendance",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"student\": \"{{studentId}}\",\n    \"schedule\": \"{{scheduleId}}\",\n    \"status\": \"present\",\n    \"date\": \"2024-03-15\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/attendance",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["attendance"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Attendance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/attendance",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["attendance"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Attendance By Subject",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/attendance/by-subject",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["attendance", "by-subject"],
+                            "query": [
+                                {
+                                    "key": "startDate",
+                                    "value": "2024-01-01"
+                                },
+                                {
+                                    "key": "endDate",
+                                    "value": "2024-03-15"
+                                },
+                                {
+                                    "key": "classId",
+                                    "value": "{{classId}}"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Student Attendance By Subject",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/attendance/student/{{studentId}}/by-subject",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["attendance", "student", "{{studentId}}", "by-subject"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Attendance Stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/attendance/stats",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["attendance", "stats"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+} 

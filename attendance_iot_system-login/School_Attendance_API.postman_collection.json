@@ -1,0 +1,285 @@
+{
+	"info": {
+	  "name": "School Attendance API Tests",
+	  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+	  {
+		"name": "Auth",
+		"item": [
+		  {
+			"name": "Login Admin",
+			"request": {
+			  "method": "POST",
+			  "url": "http://localhost:5000/api/users/login",
+			  "body": {
+				"mode": "raw",
+				"raw": {
+				  "email": "admin@example.com",
+				  "password": "123456"
+				},
+				"options": {
+				  "raw": {
+					"language": "json"
+				  }
+				}
+			  }
+			},
+			"test": [
+			  "pm.test('Status code is 200', function () {",
+			  "    pm.response.to.have.status(200);",
+			  "});",
+			  "pm.test('Response has token', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.token).to.exist;",
+			  "    pm.environment.set('authToken', response.token);",
+			  "});"
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Students",
+		"item": [
+		  {
+			"name": "Get All Students",
+			"request": {
+			  "method": "GET",
+			  "url": "http://localhost:5000/api/students",
+			  "header": [
+				{
+				  "key": "Authorization",
+				  "value": "Bearer {{authToken}}"
+				}
+			  ]
+			},
+			"test": [
+			  "pm.test('Status code is 200', function () {",
+			  "    pm.response.to.have.status(200);",
+			  "});",
+			  "pm.test('Response is an array', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(Array.isArray(response)).to.be.true;",
+			  "});"
+			]
+		  },
+		  {
+			"name": "Create Student",
+			"request": {
+			  "method": "POST",
+			  "url": "http://localhost:5000/api/students",
+			  "header": [
+				{
+				  "key": "Authorization",
+				  "value": "Bearer {{authToken}}"
+				}
+			  ],
+			  "body": {
+				"mode": "raw",
+				"raw": {
+				  "name": "Test Student",
+				  "studentId": "TEST001",
+				  "rfidId": "RFID001",
+				  "email": "test@example.com",
+				  "class": "{{classId}}"
+				},
+				"options": {
+				  "raw": {
+					"language": "json"
+				  }
+				}
+			  }
+			},
+			"test": [
+			  "pm.test('Status code is 201', function () {",
+			  "    pm.response.to.have.status(201);",
+			  "});",
+			  "pm.test('Student is created with correct data', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.name).to.equal('Test Student');",
+			  "    pm.expect(response.studentId).to.equal('TEST001');",
+			  "    pm.environment.set('studentId', response._id);",
+			  "});"
+			]
+		  },
+		  {
+			"name": "Import Students",
+			"request": {
+			  "method": "POST",
+			  "url": "http://localhost:5000/api/students/import",
+			  "header": [
+				{
+				  "key": "Authorization",
+				  "value": "Bearer {{authToken}}"
+				}
+			  ],
+			  "body": {
+				"mode": "formdata",
+				"formdata": [
+				  {
+					"key": "file",
+					"type": "file",
+					"src": "./sample_students.csv"
+				  },
+				  {
+					"key": "classId",
+					"value": "{{classId}}"
+				  }
+				]
+			  }
+			},
+			"test": [
+			  "pm.test('Status code is 200', function () {",
+			  "    pm.response.to.have.status(200);",
+			  "});",
+			  "pm.test('Response has success message', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.message).to.equal('Students imported successfully');",
+			  "});",
+			  "pm.test('Response includes count of imported students', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.count).to.be.a('number');",
+			  "    pm.expect(response.count).to.be.above(0);",
+			  "});",
+			  "pm.test('Response includes class information', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.class).to.be.an('object');",
+			  "    pm.expect(response.class.name).to.exist;",
+			  "});",
+			  "pm.test('No validation errors in response', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.errors).to.not.exist;",
+			  "});",
+			  "pm.test('No duplicate entries in response', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.duplicates).to.not.exist;",
+			  "});"
+			]
+		  },
+		  {
+			"name": "Get Student by ID",
+			"request": {
+			  "method": "GET",
+			  "url": "http://localhost:5000/api/students/{{studentId}}",
+			  "header": [
+				{
+				  "key": "Authorization",
+				  "value": "Bearer {{authToken}}"
+				}
+			  ]
+			},
+			"test": [
+			  "pm.test('Status code is 200', function () {",
+			  "    pm.response.to.have.status(200);",
+			  "});",
+			  "pm.test('Correct student is returned', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response._id).to.equal(pm.environment.get('studentId'));",
+			  "});"
+			]
+		  },
+		  {
+			"name": "Update Student",
+			"request": {
+			  "method": "PUT",
+			  "url": "http://localhost:5000/api/students/{{studentId}}",
+			  "header": [
+				{
+				  "key": "Authorization",
+				  "value": "Bearer {{authToken}}"
+				}
+			  ],
+			  "body": {
+				"mode": "raw",
+				"raw": {
+				  "name": "Updated Student",
+				  "email": "updated@example.com"
+				},
+				"options": {
+				  "raw": {
+					"language": "json"
+				  }
+				}
+			  }
+			},
+			"test": [
+			  "pm.test('Status code is 200', function () {",
+			  "    pm.response.to.have.status(200);",
+			  "});",
+			  "pm.test('Student is updated correctly', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.name).to.equal('Updated Student');",
+			  "    pm.expect(response.email).to.equal('updated@example.com');",
+			  "});"
+			]
+		  },
+		  {
+			"name": "Assign Student to Class",
+			"request": {
+			  "method": "PUT",
+			  "url": "http://localhost:5000/api/students/{{studentId}}/assign-class",
+			  "header": [
+				{
+				  "key": "Authorization",
+				  "value": "Bearer {{authToken}}"
+				}
+			  ],
+			  "body": {
+				"mode": "raw",
+				"raw": {
+				  "classId": "{{newClassId}}"
+				},
+				"options": {
+				  "raw": {
+					"language": "json"
+				  }
+				}
+			  }
+			},
+			"test": [
+			  "pm.test('Status code is 200', function () {",
+			  "    pm.response.to.have.status(200);",
+			  "});",
+			  "pm.test('Student is assigned to new class', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.class._id).to.equal(pm.environment.get('newClassId'));",
+			  "});"
+			]
+		  },
+		  {
+			"name": "Bulk Delete Students",
+			"request": {
+			  "method": "DELETE",
+			  "url": "http://localhost:5000/api/students/bulk-delete",
+			  "header": [
+				{
+				  "key": "Authorization",
+				  "value": "Bearer {{authToken}}"
+				}
+			  ],
+			  "body": {
+				"mode": "raw",
+				"raw": {
+				  "studentIds": ["{{studentId}}"]
+				},
+				"options": {
+				  "raw": {
+					"language": "json"
+				  }
+				}
+			  }
+			},
+			"test": [
+			  "pm.test('Status code is 200', function () {",
+			  "    pm.response.to.have.status(200);",
+			  "});",
+			  "pm.test('Students are deleted successfully', function () {",
+			  "    const response = pm.response.json();",
+			  "    pm.expect(response.deletedCount).to.be.above(0);",
+			  "});"
+			]
+		  }
+		]
+	  }
+	]
+  }

@@ -1,0 +1,809 @@
+{
+  "info": {
+    "_postman_id": "b4a7e5d9-3f8b-4e02-a6e8-45e1c8d9f2c5",
+    "name": "RFID Attendance System Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Admin User\",\n    \"email\": \"admin@example.com\",\n    \"password\": \"admin123\",\n    \"role\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/users/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/users/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "users", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RFID Devices",
+      "item": [
+        {
+          "name": "Create RFID Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"deviceId\": \"DEVICE001\",\n    \"name\": \"ClassA Reader\",\n    \"location\": \"ClassA Room\",\n    \"class\": \"ClassA_ID\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/rfid-devices",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "rfid-devices"]
+            }
+          }
+        },
+        {
+          "name": "Get All RFID Devices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/rfid-devices",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "rfid-devices"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe\",\n    \"studentId\": \"STU001\",\n    \"rfidId\": \"RFID001\",\n    \"email\": \"john@example.com\",\n    \"class\": \"ClassA_ID\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/students",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "students"]
+            }
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/students",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "students"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Classes",
+      "item": [
+        {
+          "name": "Create Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Computer Science\",\n    \"teacher\": \"teacherId\",\n    \"description\": \"Introduction to Computer Science\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/classes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "classes"]
+            }
+          }
+        },
+        {
+          "name": "Get All Classes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/classes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "classes"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schedules",
+      "item": [
+        {
+          "name": "Create Schedule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"class\": \"ClassA_ID\",\n    \"day\": \"Monday\",\n    \"startTime\": \"09:00\",\n    \"endTime\": \"10:30\",\n    \"room\": \"Room 101\",\n    \"subject\": \"Mathematics\",\n    \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/schedules",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "schedules"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Create Weekly Schedule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"class\": \"ClassA_ID\",\n    \"schedules\": [\n        {\n            \"day\": \"Monday\",\n            \"periods\": [\n                {\"startTime\": \"09:00\", \"endTime\": \"10:00\", \"room\": \"Room 101\", \"subject\": \"Mathematics\"},\n                {\"startTime\": \"10:00\", \"endTime\": \"11:00\", \"room\": \"Room 101\", \"subject\": \"Science\"},\n                {\"startTime\": \"11:00\", \"endTime\": \"12:00\", \"room\": \"Room 101\", \"subject\": \"English\"},\n                {\"startTime\": \"13:00\", \"endTime\": \"14:00\", \"room\": \"Room 101\", \"subject\": \"History\"},\n                {\"startTime\": \"14:00\", \"endTime\": \"15:00\", \"room\": \"Lab 1\", \"subject\": \"Physics Lab\"},\n                {\"startTime\": \"15:00\", \"endTime\": \"16:00\", \"room\": \"Lab 1\", \"subject\": \"Chemistry Lab\"}\n            ]\n        },\n        {\n            \"day\": \"Tuesday\",\n            \"periods\": [\n                {\"startTime\": \"09:00\", \"endTime\": \"10:00\", \"room\": \"Room 102\", \"subject\": \"Mathematics\"},\n                {\"startTime\": \"10:00\", \"endTime\": \"11:00\", \"room\": \"Room 102\", \"subject\": \"Computer Science\"},\n                {\"startTime\": \"11:00\", \"endTime\": \"12:00\", \"room\": \"Room 102\", \"subject\": \"English\"},\n                {\"startTime\": \"13:00\", \"endTime\": \"14:00\", \"room\": \"Room 102\", \"subject\": \"Geography\"},\n                {\"startTime\": \"14:00\", \"endTime\": \"15:00\", \"room\": \"Room 102\", \"subject\": \"Art\"},\n                {\"startTime\": \"15:00\", \"endTime\": \"16:00\", \"room\": \"Room 102\", \"subject\": \"Music\"}\n            ]\n        },\n        {\n            \"day\": \"Wednesday\",\n            \"periods\": [\n                {\"startTime\": \"09:00\", \"endTime\": \"10:00\", \"room\": \"Room 103\", \"subject\": \"Mathematics\"},\n                {\"startTime\": \"10:00\", \"endTime\": \"11:00\", \"room\": \"Room 103\", \"subject\": \"Science\"},\n                {\"startTime\": \"11:00\", \"endTime\": \"12:00\", \"room\": \"Room 103\", \"subject\": \"English\"},\n                {\"startTime\": \"13:00\", \"endTime\": \"14:00\", \"room\": \"Room 103\", \"subject\": \"Physical Education\"},\n                {\"startTime\": \"14:00\", \"endTime\": \"15:00\", \"room\": \"Lab 2\", \"subject\": \"Biology Lab\"},\n                {\"startTime\": \"15:00\", \"endTime\": \"16:00\", \"room\": \"Lab 2\", \"subject\": \"Computer Lab\"}\n            ]\n        },\n        {\n            \"day\": \"Thursday\",\n            \"periods\": [\n                {\"startTime\": \"09:00\", \"endTime\": \"10:00\", \"room\": \"Room 104\", \"subject\": \"Mathematics\"},\n                {\"startTime\": \"10:00\", \"endTime\": \"11:00\", \"room\": \"Room 104\", \"subject\": \"Science\"},\n                {\"startTime\": \"11:00\", \"endTime\": \"12:00\", \"room\": \"Room 104\", \"subject\": \"English\"},\n                {\"startTime\": \"13:00\", \"endTime\": \"14:00\", \"room\": \"Room 104\", \"subject\": \"History\"},\n                {\"startTime\": \"14:00\", \"endTime\": \"15:00\", \"room\": \"Room 104\", \"subject\": \"Geography\"},\n                {\"startTime\": \"15:00\", \"endTime\": \"16:00\", \"room\": \"Room 104\", \"subject\": \"Civics\"}\n            ]\n        },\n        {\n            \"day\": \"Friday\",\n            \"periods\": [\n                {\"startTime\": \"09:00\", \"endTime\": \"10:00\", \"room\": \"Room 105\", \"subject\": \"Mathematics\"},\n                {\"startTime\": \"10:00\", \"endTime\": \"11:00\", \"room\": \"Room 105\", \"subject\": \"Science\"},\n                {\"startTime\": \"11:00\", \"endTime\": \"12:00\", \"room\": \"Room 105\", \"subject\": \"English\"},\n                {\"startTime\": \"13:00\", \"endTime\": \"14:00\", \"room\": \"Room 105\", \"subject\": \"Literature\"},\n                {\"startTime\": \"14:00\", \"endTime\": \"15:00\", \"room\": \"Room 105\", \"subject\": \"Economics\"},\n                {\"startTime\": \"15:00\", \"endTime\": \"16:00\", \"room\": \"Room 105\", \"subject\": \"Business Studies\"}\n            ]\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/schedules/bulk",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "schedules", "bulk"]
+            }
+          }
+        },
+        {
+          "name": "Get All Schedules",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/schedules",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "schedules"]
+            }
+          }
+        },
+        {
+          "name": "Get Schedules By Class",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/schedules/class/:classId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "schedules", "class", ":classId"],
+              "variable": [
+                {
+                  "key": "classId",
+                  "value": "ClassA_ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Schedule By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/schedules/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "schedules", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "SCHEDULE_ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Schedule",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"class\": \"ClassA_ID\",\n    \"day\": \"Monday\",\n    \"startTime\": \"09:30\",\n    \"endTime\": \"10:30\",\n    \"room\": \"Room 101 (Updated)\",\n    \"subject\": \"Advanced Mathematics\",\n    \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/schedules/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "schedules", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "SCHEDULE_ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Schedule",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/schedules/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "schedules", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "SCHEDULE_ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete All Class Schedules",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/schedules/class/:classId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "schedules", "class", ":classId"],
+              "variable": [
+                {
+                  "key": "classId",
+                  "value": "ClassA_ID"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Holidays",
+      "item": [
+        {
+          "name": "Create Holiday",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Independence Day\",\n    \"date\": \"2023-08-15\",\n    \"description\": \"National holiday\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/holidays",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "holidays"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Upload Holidays",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"holidays\": [\n        {\n            \"name\": \"New Year's Day\",\n            \"date\": \"2023-01-01\",\n            \"description\": \"New Year holiday\"\n        },\n        {\n            \"name\": \"Labor Day\",\n            \"date\": \"2023-05-01\",\n            \"description\": \"Labor Day holiday\"\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/holidays/bulk",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "holidays", "bulk"]
+            }
+          }
+        },
+        {
+          "name": "Get All Holidays",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/holidays",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "holidays"]
+            }
+          }
+        },
+        {
+          "name": "Update Holiday",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Independence Day (Updated)\",\n    \"date\": \"2023-08-15\",\n    \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/holidays/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "holidays", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "HOLIDAY_ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Holiday",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/holidays/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "holidays", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "HOLIDAY_ID"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RFID Scan",
+      "item": [
+        {
+          "name": "Process RFID Scan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"rfidId\": \"RFID001\",\n    \"deviceId\": \"DEVICE001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/rfid-scan",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "rfid-scan"]
+            },
+            "description": "This endpoint simulates an RFID scan from a hardware device. It requires the RFID ID from the student's card and the device ID of the RFID reader."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        {
+          "name": "Create Attendance Manually",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"student\": \"STUDENT_ID\",\n    \"class\": \"CLASS_ID\",\n    \"schedule\": \"SCHEDULE_ID\",\n    \"date\": \"2023-08-21T09:00:00.000Z\",\n    \"status\": \"present\",\n    \"notes\": \"Manually recorded\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/attendance",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "attendance"]
+            },
+            "description": "This endpoint allows manual creation of attendance records by teachers/admins"
+          }
+        },
+        {
+          "name": "Get Recent Scans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/attendance/recent-scans",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "attendance", "recent-scans"]
+            },
+            "description": "Gets the most recent attendance scans for the monitoring screen"
+          }
+        },
+        {
+          "name": "Get All Attendance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/attendance",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "attendance"]
+            }
+          }
+        },
+        {
+          "name": "Get Attendance By Class",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/attendance?classId=ClassA_ID",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "attendance"],
+              "query": [
+                {
+                  "key": "classId",
+                  "value": "ClassA_ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Attendance By Date",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/attendance?date=2023-08-21",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "attendance"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2023-08-21"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Attendance Statistics by Subject",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/attendance/by-subject?classId=ClassA_ID&startDate=2023-01-01&endDate=2023-12-31",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "attendance", "by-subject"],
+              "query": [
+                {
+                  "key": "classId",
+                  "value": "ClassA_ID",
+                  "description": "Optional: Filter by class"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2023-01-01",
+                  "description": "Optional: Start date for range"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2023-12-31",
+                  "description": "Optional: End date for range"
+                }
+              ]
+            },
+            "description": "Gets attendance statistics grouped by subject"
+          }
+        },
+        {
+          "name": "Get Student Attendance by Subject",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/attendance/student/:studentId/by-subject?startDate=2023-01-01&endDate=2023-12-31",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "attendance", "student", ":studentId", "by-subject"],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2023-01-01",
+                  "description": "Optional: Start date for range"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2023-12-31",
+                  "description": "Optional: End date for range"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "studentId",
+                  "value": "STUDENT_ID"
+                }
+              ]
+            },
+            "description": "Gets attendance statistics for a specific student grouped by subject"
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "YOUR_JWT_TOKEN_HERE",
+      "type": "string"
+    }
+  ]
+} 

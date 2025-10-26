@@ -1,0 +1,187 @@
+{
+	"info": {
+		"_postman_id": "rfid-scan-test",
+		"name": "RFID Scan Test",
+		"description": "Collection for testing RFID scanning functionality",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "RFID Scan - Test Setup",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response has required fields\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response).to.have.property('message');",
+							"    pm.expect(response).to.have.property('attendanceRecord');",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"rfidId\": \"RFID001\",\n    \"deviceId\": \"TEST001\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/rfid-scans/scan",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"rfid-scans",
+						"scan"
+					]
+				},
+				"description": "Test RFID scan with valid data"
+			},
+			"response": []
+		},
+		{
+			"name": "RFID Scan - Invalid RFID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Error message is correct\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response.message).to.equal(\"Student not found with this RFID\");",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"rfidId\": \"INVALID_RFID\",\n    \"deviceId\": \"TEST001\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/rfid-scans/scan",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"rfid-scans",
+						"scan"
+					]
+				},
+				"description": "Test RFID scan with invalid RFID ID"
+			},
+			"response": []
+		},
+		{
+			"name": "RFID Scan - Invalid Device",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Error message is correct\", function () {",
+							"    pm.expect(pm.response.json().message).to.equal(\"RFID device not found\");",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"rfidId\": \"RFID001\",\n    \"deviceId\": \"INVALID_DEVICE\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/rfid-scans/scan",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"rfid-scans",
+						"scan"
+					]
+				},
+				"description": "Test RFID scan with invalid device ID"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5000",
+			"type": "string"
+		}
+	]
+} 
